@@ -1,0 +1,79 @@
+name: axidelay
+version: 0.1.0
+spec: '0.3'
+kind: ip
+lang: bsv
+identity:
+  slug: axidelay-xirang-bsv
+  display_name: Configurable Bus Delay and Backpressure Injector
+  summary: Parameterized RegIf delay and burst-stall stress injector for bus and SoC verification.
+  category: peripheral
+  subcategories:
+  - bus
+  ip_family: axidelay
+  integration_profile: []
+  maturity: simulated
+contract:
+  version: 1
+  ctrl:
+    shape: flat
+    aw: 8
+    dw: 32
+params:
+  maxDelay:
+    type: int
+    default: 15
+    range:
+    - 1
+    - 63
+    desc: Maximum fixed or LFSR request/response delay cycles
+  lfsrWidth:
+    type: choice
+    values:
+    - 8
+    - 16
+    - 32
+    default: 16
+    desc: Galois LFSR width for pseudo-random delay generation
+features:
+  burstStall:
+    type: bool
+    default: false
+    desc: Cyclic pass/stall window backpressure injector
+  stats:
+    type: bool
+    default: true
+    desc: Transaction and stall cycle hardware counters
+test:
+  extra:
+  - maxDelay: 15
+    lfsrWidth: 16
+    burstStall: true
+    stats: true
+  - maxDelay: 7
+    lfsrWidth: 32
+    burstStall: false
+    stats: false
+emit:
+- kind: bsv
+  package: AxiDelay
+  module: mkAxiDelay
+  config_type: AxiDelayCfg
+  interface: AxiDelayIfc
+  ctrl: regs
+  pins:
+  - name: up
+    type: RegTarget
+    targs:
+    - 32
+    - 32
+  - name: down
+    type: RegManager
+    targs:
+    - 32
+    - 32
+- kind: verilog-flat
+  bus: apb4
+deps:
+  hwcore: ^0.1
+  amba: ^0.1

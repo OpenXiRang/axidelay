@@ -1,0 +1,64 @@
+ip: axidelay
+contract: { aw: 8, dw: 32 }
+base: 0x10014000
+size: 0x100
+params: [maxDelay, lfsrWidth]
+
+regs:
+  - name: ctrl
+    offset: 0x00
+    desc: delay injector mode and control
+    fields:
+      - { name: mode,      bits: "1:0", sw: rw, hw: r, reset: 0 }
+      - { name: en,        bits: "2:2", sw: rw, hw: r, reset: 0 }
+      - { name: clr_stats, bits: "3:3", sw: w,  hw: na, swmod: true, wrdata: true, reset: 0 }
+
+  - name: req_delay
+    offset: 0x04
+    desc: fixed delay cycles or LFSR bound before downstream request
+    fields: [ { name: val, width: 6, sw: rw, hw: r, reset: 0 } ]
+
+  - name: rsp_delay
+    offset: 0x08
+    desc: fixed delay cycles or LFSR bound before upstream response
+    fields: [ { name: val, width: 6, sw: rw, hw: r, reset: 0 } ]
+
+  - name: seed
+    offset: 0x0C
+    desc: LFSR initial seed; writing reloads the PRNG
+    fields: [ { name: val, width: 32, sw: rw, hw: r, swmod: true, reset: 0x0000ACE1 } ]
+
+  - name: burst_cfg
+    offset: 0x10
+    desc: cyclic burst backpressure stall/pass windows
+    feature: burstStall
+    fields:
+      - { name: stall_len, bits: "7:0",  sw: rw, hw: r, reset: 4 }
+      - { name: pass_len,  bits: "15:8", sw: rw, hw: r, reset: 4 }
+
+  - name: stat_txns
+    offset: 0x14
+    desc: completed upstream transactions since reset or clr_stats
+    feature: stats
+    fields: [ { name: val, width: 32, sw: r, hw: w, volatile: true } ]
+
+  - name: stat_stall_cyc
+    offset: 0x18
+    desc: injected stall cycles across request, response, and burst-stall phases
+    feature: stats
+    fields: [ { name: val, width: 32, sw: r, hw: w, volatile: true } ]
+
+  - name: arch_id
+    offset: 0xF4
+    desc: architecture identifier
+    fields: [ { name: val, width: 32, sw: r, hw: w, volatile: true } ]
+
+  - name: cap
+    offset: 0xF8
+    desc: hardware capability mask
+    fields: [ { name: val, width: 32, sw: r, hw: w, volatile: true } ]
+
+  - name: version
+    offset: 0xFC
+    desc: IP version
+    fields: [ { name: val, width: 32, sw: r, hw: w, volatile: true } ]
