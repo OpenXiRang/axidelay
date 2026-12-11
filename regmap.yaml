@@ -1,4 +1,4 @@
-ip: axidelay
+ip: busprobe
 contract: { aw: 8, dw: 32 }
 base: 0x10014000
 size: 0x100

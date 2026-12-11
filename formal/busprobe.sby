@@ -1,0 +1,15 @@
+[options]
+mode bmc
+depth 6
+
+[engines]
+smtbmc bitwuzla
+
+[script]
+read -formal mkBusprobeFormalTop.v
+read -formal -sv busprobe_props.sv
+prep -top busprobe_props
+
+[files]
+build/mkBusprobeFormalTop.v
+busprobe_props.sv

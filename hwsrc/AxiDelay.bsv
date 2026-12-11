@@ -2,7 +2,7 @@ package AxiDelay;
 
 import ConfigReg::*;
 import RegIf::*;
-import AxidelayRegs::*;
+import BusprobeRegs::*;
 
 typedef struct {
   Bool burstStall;
@@ -27,8 +27,8 @@ module mkAxiDelay#(AxiDelayCfg cfg)(AxiDelayIfc#(aw, dw, maxDelay, lfsrWidth))
               Add#(_f, 32, dw),
               Add#(_g, lfsrWidth, 32));
 
-  AxidelayRegsIfc#(aw, dw, maxDelay, lfsrWidth) r <- mkAxidelayRegs(
-      AxidelayRegsCfg { burstStall: cfg.burstStall, stats: cfg.stats });
+  BusprobeRegsIfc#(aw, dw, maxDelay, lfsrWidth) r <- mkBusprobeRegs(
+      BusprobeRegsCfg { burstStall: cfg.burstStall, stats: cfg.stats });
 
   Reg#(DelayState)     st           <- mkConfigReg(Idle);
   Reg#(RegReq#(32,32)) q            <- mkReg(unpack(0));

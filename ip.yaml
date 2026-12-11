@@ -1,18 +1,19 @@
-name: axidelay
+name: busprobe
 version: 0.1.0
-spec: '0.3'
+spec: '2.0'
 kind: ip
 lang: bsv
 identity:
-  slug: axidelay-xirang-bsv
-  display_name: Configurable Bus Delay and Backpressure Injector
-  summary: Parameterized RegIf delay and burst-stall stress injector for bus and SoC verification.
+  slug: busprobe-openxirang-bsv
+  display_name: OpenXiRang L3b Bus Delay, Backpressure, and Sched Probe
+  summary: Parameterized RegIf delay and burst-stall stress injector for bus and SoC
+    verification.
   category: peripheral
   subcategories:
   - bus
-  ip_family: axidelay
+  ip_family: busprobe
   integration_profile: []
-  maturity: simulated
+  maturity: formal
 contract:
   version: 1
   ctrl:
@@ -75,5 +76,6 @@ emit:
 - kind: verilog-flat
   bus: apb4
 deps:
-  hwcore: ^0.1
+  xrabi: ^0.1
+dev_deps:
   amba: ^0.1
